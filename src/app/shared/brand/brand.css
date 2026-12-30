@@ -1,0 +1,34 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font:
+    600 21px/1.2 Playfair,
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+small {
+  margin-top: 6px;
+  color: #d4a960;
+  font:
+    700 10px/1.4 Inter,
+    sans-serif;
+  letter-spacing: 0.2em;
+}
+@media (max-width: 640px) {
+  .brand {
+    font-size: clamp(14px, 4.4vw, 18px);
+    gap: 7px;
+  }
+  img {
+    width: 34px;
+    height: 34px;
+  }
+  small {
+    font-size: 8px;
+    margin-top: 4px;
+  }
+}

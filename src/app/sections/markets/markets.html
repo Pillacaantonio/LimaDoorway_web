@@ -1,0 +1,24 @@
+<section class="blue">
+  <div class="wrap">
+    <div class="label">{{ t('Mercados de origen') }}</div>
+    <h2>{{ t('Conectamos al mundo con el Perú.') }}</h2>
+    <p class="lead">
+      {{
+        t('Una red de tratados de libre comercio y socios en los principales mercados de origen.')
+      }}
+    </p>
+    <img
+      src="assets/world.svg"
+      [alt]="t('Rutas desde los mercados de origen hacia Lima')"
+      class="w-full max-w-4xl mx-auto"
+    />
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-8">
+      @for (m of markets; track m.title) {
+        <article>
+          <b>{{ t(m.title) }}</b>
+          <p>{{ t(m.text) }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section id="servicios" class="soft">
+  <div class="wrap">
+    <div class="label">{{ t('Servicios') }}</div>
+    <h2>{{ t('Cuatro capacidades, un solo gestor.') }}</h2>
+    <p class="lead">
+      {{
+        t(
+          'Cada línea puede contratarse por separado o integrarse en un programa de aterrizaje completo.'
+        )
+      }}
+    </p>
+    @for (s of services; track s.label) {
+      <article id="servicio-{{ $index }}" class="grid md:grid-cols-[auto_1fr_1fr] gap-5 md:gap-10">
+        @switch ($index) {
+          @case (0) {
+            <svg lucideCompass />
+          }
+          @case (1) {
+            <svg lucideLandmark />
+          }
+          @case (2) {
+            <svg lucideTrendingUp />
+          }
+          @default {
+            <svg lucideShieldCheck />
+          }
+        }
+        <div>
+          <small>{{ t(s.label) }}</small>
+          <h3>{{ t(s.title) }}</h3>
+          <p>{{ t(s.text) }}</p>
+        </div>
+        <ul>
+          @for (item of s.items; track item) {
+            <li>{{ t(item) }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

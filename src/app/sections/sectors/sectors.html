@@ -1,0 +1,50 @@
+<section
+  id="sectores"
+  class="wrap text-center"
+  tabindex="0"
+  [attr.aria-label]="t('Sectores de especialización')"
+  (mouseenter)="pause(true)"
+  (mouseleave)="pause(dragging)"
+  (focusin)="pause(true)"
+  (focusout)="pause(dragging)"
+  (keydown.arrowleft)="move(-1)"
+  (keydown.arrowright)="move(1)"
+>
+  <div class="label">{{ t('Sectores de especialización') }}</div>
+  <h2>{{ t('Donde está la oportunidad, está nuestra experiencia.') }}</h2>
+  <div class="deck" [class.dragging]="dragging"
+    (pointerdown)="beginDrag($event)"
+    (pointermove)="updateDrag($event)"
+    (pointerup)="finishDrag($event)"
+    (pointercancel)="finishDrag($event, true)"
+    (lostpointercapture)="finishDrag($event, true)">
+    @for (s of sectors; track s.title; let i = $index) {
+      @let d = distance(i);
+      <button
+        [style.--d]="d + offset"
+        [style.--depth]="abs(d + offset)"
+        [attr.tabindex]="d === 0 ? 0 : -1"
+        [attr.aria-hidden]="abs(d) > 1"
+        [disabled]="abs(d) > 1"
+        [class.center]="d === 0"
+        (click)="selectCard($event, d)"
+      >
+        <span class="number">0{{ i + 1 }}</span
+        ><strong>{{ t(s.title) }}</strong
+        ><span class="figure">{{ t(s.value) }}</span
+        ><small>{{ t(s.source) }}</small
+        ><span>{{ t(s.text) }}</span>
+      </button>
+    }
+  </div>
+  <div class="flex justify-center">
+    @for (s of sectors; track s.title) {
+      <button
+        class="dot"
+        [attr.aria-label]="t(s.title)"
+        [attr.aria-pressed]="index() === $index"
+        (click)="move($index - index())"
+      ></button>
+    }
+  </div>
+</section>

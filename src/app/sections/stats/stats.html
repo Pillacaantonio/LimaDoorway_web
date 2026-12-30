@@ -1,0 +1,13 @@
+<section class="wrap stats blue">
+  <div class="label">{{ t('Por qué el Perú, por qué ahora') }}</div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    @for (s of stats; track s.value) {
+      <article>
+        <h3>{{ t(s.value) }}</h3>
+        <p>{{ t(s.label) }}</p>
+        <small>{{ t(s.source) }}</small>
+      </article>
+    }
+  </div>
+  <p class="text-xs mt-5">{{ t('Cifras de fuentes oficiales y organismos internacionales.') }}</p>
+</section>

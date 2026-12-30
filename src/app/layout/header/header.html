@@ -1,0 +1,60 @@
+<header [class.scrolled]="scrolled()">
+  <div class="bar flex items-center justify-between">
+    <app-brand />
+    <nav class="hidden min-[1120px]:flex gap-6" [attr.aria-label]="t('Principal')">
+      @for (link of links(); track link.url) {
+        <a [href]="link.url">{{ link.label }}</a>
+      }
+    </nav>
+    <div class="actions flex items-center gap-3">
+      <a class="meeting hidden md:inline-flex" href="#contacto">{{ t('Agendar reunión') }}</a>
+      <div class="languages" role="group" [attr.aria-label]="t('Idioma')">
+        <button
+          type="button"
+          lang="es"
+          aria-label="Español"
+          [attr.aria-pressed]="lang.current() === 'es'"
+          (click)="lang.set('es')"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          lang="en"
+          aria-label="English"
+          [attr.aria-pressed]="lang.current() === 'en'"
+          (click)="lang.set('en')"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        class="min-[1120px]:hidden"
+        [attr.aria-label]="t('Menú')"
+        type="button"
+        popovertarget="mobile-nav"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            d="M3 6h18M3 12h18M3 18h18"
+          />
+        </svg>
+      </button>
+      <nav
+        #mobileNav
+        id="mobile-nav"
+        popover="auto"
+        class="min-[1120px]:hidden"
+        [attr.aria-label]="t('Principal')"
+      >
+        @for (link of links(); track link.url) {
+          <a [href]="link.url" (click)="mobileNav.hidePopover()">{{ link.label }}</a>
+        }
+      </nav>
+    </div>
+  </div>
+</header>

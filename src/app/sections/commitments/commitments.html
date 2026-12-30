@@ -1,0 +1,14 @@
+<section class="soft">
+  <div class="wrap">
+    <div class="label">{{ t('Nuestros compromisos') }}</div>
+    <h2>{{ t('Lo que puede exigirnos.') }}</h2>
+    <div class="grid md:grid-cols-3 gap-8 mt-10">
+      @for (c of commitments; track c.title) {
+        <article>
+          <h3>{{ t(c.title) }}</h3>
+          <p>{{ t(c.text) }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

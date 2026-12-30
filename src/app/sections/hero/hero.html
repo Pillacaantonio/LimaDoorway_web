@@ -1,0 +1,51 @@
+<section id="inicio" class="scene" (touchstart)="start($event)" (touchend)="end($event)">
+  <div class="backdrop">
+    @for (slide of slides; track slide.src) {
+      <img
+        [src]="'assets/' + slide.src"
+        [attr.fetchpriority]="$first ? 'high' : 'low'"
+        [alt]="t(slide.alt)"
+        [class.active]="$index === index()"
+        [attr.aria-hidden]="$index !== index()"
+      />
+    }
+  </div>
+  <div class="copy">
+    <div class="label">{{ t('Softlanding corporativo en el Perú') }}</div>
+    <h1>
+      {{ t('Su éxito en el Perú es') }} <em>{{ t('nuestro compromiso.') }}</em>
+    </h1>
+    <p class="lead">
+      {{
+        t(
+          'Acompañamos a empresas extranjeras desde la decisión de entrar hasta su primer contrato y más allá: instalación legal, cumplimiento y desarrollo de negocios bajo un solo interlocutor responsable.'
+        )
+      }}
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="#contacto" class="cta"
+        >{{ t('Solicitar diagnóstico de entrada') }}<svg lucideArrowRight /></a
+      ><a href="#servicios" class="cta secondary">{{ t('Conocer nuestros servicios') }}</a>
+    </div>
+  </div>
+  <div
+    class="caption"
+    (mouseenter)="pause(true)"
+    (mouseleave)="pause(false)"
+    (focusin)="pause(true)"
+    (focusout)="pause(false)"
+  >
+    <div class="controls">
+      <button [attr.aria-label]="t('Imagen anterior')" (click)="move(-1)">
+        <svg lucideChevronLeft />
+      </button>
+      <span>0{{ index() + 1 }}</span>
+      <div class="track"><i [style.transform]="'translateX(' + index() * 100 + '%)'"></i></div>
+      <span>03</span>
+      <button [attr.aria-label]="t('Imagen siguiente')" (click)="move(1)">
+        <svg lucideChevronRight />
+      </button>
+    </div>
+    <span class="location">{{ t(slides[index()].title) }}</span>
+  </div>
+</section>

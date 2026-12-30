@@ -1,0 +1,40 @@
+<footer class="blue">
+  <div class="wrap">
+    <div class="flex flex-wrap gap-6 items-center justify-between pb-10 border-b border-white/20">
+      <h2>{{ t('“Llegar es el comienzo. Crecer es el objetivo.”') }}</h2>
+      <a class="pill gold" href="#contacto">{{ t('Agendar reunión') }}</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr] gap-8 py-12">
+      <div>
+        <app-brand />
+        <p>
+          {{ t('Aliado estratégico de empresas extranjeras para instalarse y crecer en el Perú.') }}
+        </p>
+        <span>LinkedIn · YouTube</span>
+      </div>
+      <div>
+        <b>{{ t('Servicios') }}</b>
+        @for (item of ['Estrategia', 'Instalación', 'Crecimiento', 'Cumplimiento']; track item) {
+          <a href="#servicio-{{ $index }}">{{ t(item) }}</a>
+        }
+      </div>
+      <div>
+        <b>{{ t('Firma') }}</b><a href="#enfoque">{{ t('Enfoque') }}</a
+        ><a href="#sectores">{{ t('Sectores') }}</a
+        ><a href="#programas">{{ t('Programas') }}</a>
+      </div>
+      <div>
+        <b>{{ t('Contacto') }}</b><a href="mailto:contacto@limadoorway.com"
+          >contacto&#64;limadoorway.com</a
+        ><a href="https://wa.me/51936319191">+(51) 936 319 191</a>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/20 text-xs">
+      {{
+        t(
+          '© 2027 Lima Doorway Partners. Todos los derechos reservados. · Política de privacidad · Términos'
+        )
+      }}
+    </div>
+  </div>
+</footer>

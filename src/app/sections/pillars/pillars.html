@@ -1,0 +1,20 @@
+<section id="enfoque" class="wrap">
+  <div class="label">{{ t('Nuestro enfoque') }}</div>
+  <h2>{{ t('No gestionamos trámites. Construimos operaciones que funcionan.') }}</h2>
+  <p class="lead">
+    {{
+      t(
+        'Constituir una empresa en el Perú toma semanas. Hacerla rentable exige conocer el mercado, a sus compradores y sus reglas no escritas. Por eso medimos nuestro trabajo por un solo indicador: el resultado comercial de nuestros clientes.'
+      )
+    }}
+  </p>
+  <div class="columns-grid">
+    @for (p of pillars; track p.number) {
+      <article>
+        <small>{{ p.number }}</small>
+        <h3>{{ t(p.title) }}</h3>
+        <p>{{ t(p.text) }}</p>
+      </article>
+    }
+  </div>
+</section>

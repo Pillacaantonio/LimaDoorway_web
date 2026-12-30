@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Solicitud recibida | Lima Doorway Partners</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at top right,#154962,transparent 65%),#0b2a3f;color:white;display:flex;flex-direction:column;padding:0 7vw;font:16px Arial,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:28px 0;gap:12px}header{border-bottom:1px solid #ffffff30}header div{font:clamp(16px,3vw,23px) Georgia,serif}small{display:block;color:#d9c29a;font:10px Arial;letter-spacing:2px;margin-top:6px}button{color:white;border:1px solid #ffffff66;background:none;padding:10px 14px;cursor:pointer}main{margin:auto;text-align:center;padding:48px 0}svg{color:#d9c29a}h1{font:normal clamp(38px,6vw,76px)/1.1 Georgia,serif;margin:26px 0 20px}p{max-width:490px;margin:0 auto 34px;color:#dce7ec;line-height:1.7;font-size:18px}a{display:inline-block;background:#d9bb86;padding:17px 28px;color:#0b2a3f;font-weight:bold;text-decoration:none}a:hover{background:#edd4a9}footer{border-top:1px solid #ffffff30;color:#c3d4da;font-size:13px}
+</style>
+<header><div>Lima Doorway Partners<small>SOFTLANDING · PERÚ</small></div><button hidden>EN</button></header>
+<main>
+<svg aria-hidden="true" width="74" height="74" viewBox="0 0 74 74" fill="none" stroke="currentColor"><circle cx="37" cy="37" r="35"/><path d="M21 37l11 11 21-23" stroke-width="3"/></svg>
+<h1>Recibimos tu solicitud</h1>
+<p>Gracias por contactar a Lima Doorway Partners. Nuestro equipo revisará tu solicitud y te responderá al correo que indicaste.</p>
+<a href="./index.html">← &nbsp; Volver al inicio</a>
+</main>
+<footer>Lima Doorway Partners <span>Lima, Perú</span></footer>
+<script>
+const b=document.querySelector('button');
+let lang='es';
+try{lang=localStorage.getItem('lang')||lang}catch{}
+function render(l){
+const en=l==='en';
+document.documentElement.lang=l;
+document.querySelector('header small').textContent=en?'SOFTLANDING · PERU':'SOFTLANDING · PERÚ';
+document.querySelector('footer span').textContent=en?'Lima, Peru':'Lima, Perú';
+document.title=(en?'Request received':'Solicitud recibida')+' | Lima Doorway Partners';
+document.querySelector('h1').textContent=en?'We received your request':'Recibimos tu solicitud';
+document.querySelector('p').textContent=en?'Thank you for contacting Lima Doorway Partners. Our team will review your request and reply to the email address you provided.':'Gracias por contactar a Lima Doorway Partners. Nuestro equipo revisará tu solicitud y te responderá al correo que indicaste.';
+document.querySelector('a').textContent=en?'← Back to home':'← Volver al inicio';
+b.textContent=en?'ES':'EN';b.hidden=false;
+}
+render(lang);b.onclick=()=>{lang=lang==='es'?'en':'es';render(lang);try{localStorage.setItem('lang',lang)}catch{}};
+</script>
+</html>

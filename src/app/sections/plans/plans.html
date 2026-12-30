@@ -1,0 +1,30 @@
+<section id="programas" class="wrap">
+  <div class="label">{{ t('Programas de aterrizaje') }}</div>
+  <h2>{{ t('Propuestas y alcance por escrito a detalle.') }}</h2>
+  <div class="columns-grid">
+    @for (p of plans; track p.title) {
+      <article class="plan flex flex-col p-6" [class.featured]="$index === 1">
+        <h3>{{ t(p.title) }}</h3>
+        <small>{{ t(p.period) }}</small>
+        <ul>
+          @for (item of p.items; track item) {
+            <li>{{ t(item) }}</li>
+          }
+        </ul>
+        <a
+          href="#contacto"
+          class="pill mt-auto self-start"
+          [class]="$index === 1 ? 'gold' : 'outline-btn'"
+          >{{ t(p.action) }}</a
+        >
+      </article>
+    }
+  </div>
+  <p class="text-xs mt-6">
+    {{
+      t(
+        'Honorarios en USD, no incluyen IGV, tasas notariales o registrales ni gastos de terceros, que se facturan aparte con aprobación previa.'
+      )
+    }}
+  </p>
+</section>

@@ -1,0 +1,69 @@
+<section id="contacto" class="wrap grid lg:grid-cols-2 gap-10">
+  <div>
+    <div class="label">{{ t('Contacto') }}</div>
+    <h2>{{ t('Conversemos sobre su llegada al Perú.') }}</h2>
+    <p class="lead">
+      {{
+        t(
+          'Una primera reunión de 30 minutos, sin costo, con un socio de la firma. Recibirá una recomendación de ruta en 48 horas hábiles.'
+        )
+      }}
+    </p>
+    <dl>
+      <dt>{{ t('Oficina') }}</dt>
+      <dd>{{ t('Calle Las Campanillas N° 125 - 303 - Santiago de Surco, Lima — Perú') }}</dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:contacto@limadoorway.com">contacto&#64;limadoorway.com</a></dd>
+      <dt>{{ t('Teléfono / WhatsApp') }}</dt>
+      <dd><a href="https://wa.me/51936319191">+(51) 936 319 191</a></dd>
+    </dl>
+  </div>
+  <form
+    id="form"
+    name="contacto"
+    ngNoForm
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="empresa_web"
+    action="/gracias.html"
+    class="grid sm:grid-cols-2 gap-5"
+  >
+    <input type="hidden" name="form-name" value="contacto" />
+    <label hidden>{{ t('No completar') }}<input name="empresa_web" autocomplete="off" /></label>
+    <label>{{ t('Nombre') }}<input name="nombre" autocomplete="name" required /></label>
+    <label>{{ t('Empresa') }}<input name="empresa" autocomplete="organization" required /></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+    <label>{{ t('País de origen') }}<input name="pais" autocomplete="country-name" /></label>
+    <label class="col-span-full"
+      >{{ t('Sector')
+      }}<select name="sector">
+        <option value="Seleccione…">{{ t('Seleccione…') }}</option>
+        <option value="Minería / Mining">
+          {{ lang.current() === 'en' ? 'Mining' : 'Minería' }}
+        </option>
+        <option value="Agroindustria / Agribusiness">
+          {{ lang.current() === 'en' ? 'Agribusiness' : 'Agroindustria' }}
+        </option>
+        <option value="Infraestructura / Infrastructure">
+          {{ lang.current() === 'en' ? 'Infrastructure' : 'Infraestructura' }}
+        </option>
+        <option value="Tecnología / Technology">
+          {{ lang.current() === 'en' ? 'Technology' : 'Tecnología' }}
+        </option>
+        <option value="Energía / Energy">
+          {{ lang.current() === 'en' ? 'Energy' : 'Energía' }}
+        </option>
+        <option value="Turismo / Tourism">
+          {{ lang.current() === 'en' ? 'Tourism' : 'Turismo' }}
+        </option>
+        <option value="Otro / Other">{{ lang.current() === 'en' ? 'Other' : 'Otro' }}</option>
+      </select></label
+    >
+    <label class="col-span-full"
+      >{{ t('¿Qué necesita?') }}<textarea rows="5" name="mensaje"></textarea>
+    </label>
+    <button type="submit" class="pill gold col-span-full justify-self-start">
+      {{ t('Enviar solicitud') }}
+    </button>
+  </form>
+</section>

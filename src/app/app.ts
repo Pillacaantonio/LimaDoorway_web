@@ -6,7 +6,7 @@ import { Stats } from './sections/stats/stats';
 import { Pillars } from './sections/pillars/pillars';
 import { Services } from './sections/services/services';
 import { Steps } from './sections/steps/steps';
-import { Sectors } from './sections/sectors/sectors';
+import { Sectors } from './sections/sectors/sectors-grid';
 import { Markets } from './sections/markets/markets';
 import { Plans } from './sections/plans/plans';
 import { Commitments } from './sections/commitments/commitments';

@@ -1,0 +1,182 @@
+/* Para la versión final, retirar esta hoja y volver a importar sectors en app.ts. */
+body {
+  --glass: var(--bg);
+  --edge: var(--line);
+  --rim: 0 0 transparent;
+  --panel-shadow: 0 0 transparent;
+  --frost: none;
+  background: var(--bg);
+}
+body .soft {
+  background: var(--soft);
+}
+body :is(.blue, .featured, .deck .center) {
+  background: var(--brand);
+}
+body :is(.stats, .plan, form, .pill, .deck button, #enfoque article, .soft article, #servicios svg),
+body footer .wrap > div:first-child {
+  border-radius: 5px;
+}
+body .blue article {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid #ffffff42;
+  border-radius: 0;
+  box-shadow: none;
+}
+body #servicios article {
+  background: transparent;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  padding-inline: 0;
+}
+:root body app-header header,
+:root body app-header header.scrolled {
+  background: var(--brand);
+  border-bottom: 1px solid #ffffff26;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+:root body app-header header:not(.scrolled) .bar {
+  height: 80px !important;
+}
+:root body app-header .meeting,
+:root body app-header .languages,
+:root body app-header .languages button,
+body #inicio .cta {
+  border-radius: 4px;
+}
+
+/* Mercados de origen: listado compacto sin mapa. */
+app-markets img {
+  display: none;
+}
+app-markets section {
+  padding-block: clamp(40px, 4vw, 64px);
+}
+app-markets .lead {
+  margin-block: 14px 24px;
+}
+app-markets .grid {
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 5%;
+}
+body app-markets .blue article {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid #ffffff29;
+}
+app-markets b {
+  color: var(--accent);
+}
+@media (max-width: 960px) {
+  app-markets .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  body app-markets .blue article {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 10px 24px 10px 0;
+  }
+}
+
+/* La fotografía ocupa su propia columna y conserva los controles del carrusel. */
+#inicio.scene {
+  padding: 80px 0 0;
+  grid-template-columns: 54% 46%;
+  min-height: clamp(650px, 88svh, 850px);
+}
+#inicio .copy {
+  grid-area: 1 / 1;
+  width: auto;
+  padding: 64px 4vw 64px max(5.5vw, calc(50vw - 610px));
+}
+#inicio h1 {
+  font-size: clamp(44px, 4.1vw, 68px);
+  line-height: 1.13;
+}
+#inicio em {
+  color: var(--accent);
+}
+#inicio .lead {
+  font-size: 16px;
+  line-height: 1.7;
+}
+#inicio .cta {
+  padding-inline: 16px;
+  font-size: 13px;
+  min-height: 48px;
+}
+#inicio .backdrop,
+#inicio .caption {
+  grid-area: 1 / 2;
+  position: relative;
+  inset: auto;
+  width: 100%;
+}
+#inicio .backdrop {
+  align-self: stretch;
+}
+#inicio .backdrop::after {
+  background: linear-gradient(transparent 58%, #041d32e6);
+}
+#inicio .caption {
+  align-self: end;
+  margin: 0;
+  padding: 24px 80px 30px 30px;
+  gap: 16px;
+}
+#inicio .location {
+  display: block;
+  padding-left: 16px;
+  color: white;
+}
+@media (max-width: 1180px) {
+  #inicio .caption {
+    flex-direction: column-reverse;
+    align-items: start;
+  }
+  #inicio .location {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 960px) {
+  #inicio.scene {
+    grid-template-columns: 100%;
+    grid-template-rows: auto clamp(265px, 45vw, 400px);
+    min-height: 0;
+  }
+  #inicio .copy {
+    padding: 42px max(6vw, 48px) 40px 6vw;
+  }
+  #inicio h1 {
+    font-size: clamp(34px, 7vw, 54px);
+  }
+  #inicio .lead {
+    font-size: 15px;
+    margin: 20px 0 24px;
+  }
+  #inicio .backdrop,
+  #inicio .caption {
+    grid-area: 2 / 1;
+  }
+  #inicio .caption {
+    padding: 0 56px 20px 6vw;
+    gap: 10px;
+  }
+  #inicio .backdrop::after {
+    background: linear-gradient(transparent 30%, #041d32f2);
+  }
+  #inicio .cta {
+    width: min(100%, 285px);
+    padding-inline: 9px;
+    gap: 6px;
+  }
+}

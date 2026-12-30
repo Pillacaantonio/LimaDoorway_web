@@ -88,45 +88,16 @@ try {
   await page.locator('#mobile-nav a').first().click();
   await page.click('[aria-label="Imagen siguiente"]');
   await page.locator('.scene img.active[src="assets/torres.svg"]').waitFor();
-  await page.locator('#sectores').press('ArrowRight');
-  await page.locator('.deck .center').filter({ hasText: 'Agroindustria' }).waitFor();
-  const deck = page.locator('.deck');
-  const center = deck.locator('.center');
-  await deck.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-  const touch = await page.context().newCDPSession(page);
-  await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true });
-  const box = await center.boundingBox();
-  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-  for (const [type, touchPoints] of [
-    ['touchStart', [point]],
-    ['touchMove', [{ ...point, x: point.x - 105 }]],
-    ['touchEnd', []],
-  ])
-    await touch.send('Input.dispatchTouchEvent', { type, touchPoints });
-  await center.filter({ hasText: 'Infraestructura' }).waitFor();
-  await touch.send('Emulation.setTouchEmulationEnabled', { enabled: false });
-  await touch.detach();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await deck.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-  const card = await center.boundingBox();
-  const x = card.x + card.width / 2,
-    y = card.y + card.height / 2;
-  for (const [dx, title] of [
-    [-120, 'Tecnología'],
-    [140, 'Infraestructura'],
-    [25, 'Infraestructura'],
-  ]) {
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x + dx, y, { steps: 6 });
-    await page.waitForSelector('.deck.dragging');
-    await page.mouse.up();
-    await center.filter({ hasText: title }).waitFor();
-    await page.waitForSelector('.deck:not(.dragging)');
+  const cards = page.locator('#sectores article');
+  assert.equal(await cards.count(), 6);
+  assert.equal(await page.locator('#sectores button').count(), 0);
+  for (const [width, columns] of [[1440, 3], [800, 2], [360, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const positions = await cards.evaluateAll((items) => items.map((item) => item.offsetLeft));
+    assert.equal(new Set(positions).size, columns);
+    assert.equal(await page.locator('#sectores article:visible').count(), 6);
+    await page.locator('#sectores').screenshot({ path: 'dist/sectores' + width + '.png' });
   }
-  await page.mouse.click(card.x + card.width + 70, y);
-  await center.filter({ hasText: 'Tecnología' }).waitFor();
-  await page.setViewportSize({ width: 360, height: 900 });
   await page.locator('#form button').click();
   assert.equal(await page.locator('#form :invalid').count(), 3);
   for (const [key, value] of Object.entries({
